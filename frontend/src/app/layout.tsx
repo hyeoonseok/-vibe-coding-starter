@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Vibe Coding Starter",
-  description: "Next.js, Tailwind CSS, SQLite로 만드는 AI 코딩 실습 스타터",
+  title: "황현석 | 자기소개 웹사이트",
+  description: "DESIGN.md 스타일을 반영한 황현석 자기소개 웹사이트",
 };
 
 export default function RootLayout({

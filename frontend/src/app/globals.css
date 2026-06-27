@@ -1,9 +1,92 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
 @import "tailwindcss";
+
+:root {
+  --color-bone-gray: #cacaca;
+  --color-carbon-black: #0a0a0a;
+  --color-iron-gray: #727272;
+  --color-coral-flare: #ff7777;
+}
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  background: var(--color-carbon-black);
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
+  background: var(--color-carbon-black);
+  color: var(--color-bone-gray);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.star-field {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  left: var(--star-left);
+  top: var(--star-top);
+  width: var(--star-size);
+  height: var(--star-size);
+  border-radius: 999px;
+  background: rgba(202, 202, 202, var(--star-opacity));
+  box-shadow: 0 0 calc(var(--star-size) * 2.5) rgba(202, 202, 202, calc(var(--star-opacity) * 0.8));
+  animation: star-fall var(--star-duration) linear var(--star-delay) infinite;
+  transform: translate3d(0, 0, 0);
+}
+
+.star:nth-child(5n) {
+  background: rgba(255, 119, 119, calc(var(--star-opacity) * 0.68));
+  box-shadow: 0 0 calc(var(--star-size) * 3) rgba(255, 119, 119, calc(var(--star-opacity) * 0.52));
+}
+
+.star:nth-child(23n) {
+  background: rgba(255, 222, 122, calc(var(--star-opacity) * 0.86));
+  box-shadow: 0 0 calc(var(--star-size) * 4) rgba(255, 222, 122, calc(var(--star-opacity) * 0.72));
+}
+
+.star:nth-child(7n) {
+  filter: blur(0.6px);
+}
+
+.star:nth-child(11n) {
+  width: calc(var(--star-size) * 1.9);
+  height: 1px;
+  border-radius: 0;
+}
+
+main > section {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes star-fall {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(var(--star-drift), 130vh, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star {
+    animation: none;
+  }
 }
